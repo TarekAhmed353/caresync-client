@@ -5,6 +5,7 @@ import {
   HeartIcon,
   LayersIcon,
   LayoutDashboardIcon,
+  LifeBuoyIcon,
   type LucideIcon,
   ReceiptTextIcon,
   StethoscopeIcon,
@@ -96,6 +97,7 @@ export const dashboardNav: Record<Role, NavItem[]> = {
       label: "Transaction audit",
       icon: ReceiptTextIcon,
     },
+    { href: "/dashboard/admin/tickets", label: "Support tickets", icon: LifeBuoyIcon },
     profileItem,
   ],
 };
