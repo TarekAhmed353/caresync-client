@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { CircleCheckBigIcon, HourglassIcon, Undo2Icon } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { DownloadReceiptButton } from "@/components/appointments/download-buttons";
 import { DetailList, ResultCard } from "@/components/payment/result-card";
 import { RefreshButton } from "@/components/payment/refresh-button";
 import { ApiError } from "@/lib/api-error";
@@ -82,9 +83,18 @@ export default async function PaymentSuccessPage({
           <Button asChild className="h-11 font-bold">
             <Link href="/dashboard/patient/appointments">View my appointments</Link>
           </Button>
-          <Button asChild variant="outline" className="h-11 font-bold">
-            <Link href="/doctors">Find another specialist</Link>
-          </Button>
+          {transaction ? (
+            <DownloadReceiptButton
+              appointment={appointment}
+              payment={transaction}
+              size="default"
+              className="h-11 font-bold"
+            />
+          ) : (
+            <Button asChild variant="outline" className="h-11 font-bold">
+              <Link href="/doctors">Find another specialist</Link>
+            </Button>
+          )}
         </>
       }
     >

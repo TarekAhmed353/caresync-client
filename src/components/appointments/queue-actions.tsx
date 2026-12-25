@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { CheckCheckIcon, Loader2Icon, PlayIcon, UserCheckIcon, UserXIcon } from "lucide-react";
 import { toast } from "sonner";
+import { DownloadPrescriptionButton } from "@/components/appointments/download-buttons";
 import { PrescriptionDialog } from "@/components/appointments/prescription-dialog";
 import { Button } from "@/components/ui/button";
 import { apiFetch } from "@/lib/api";
@@ -67,7 +68,10 @@ export function QueueActions({ item }: { item: QueueItem }) {
           </Button>
         </>
       )}
-      {(item.status === "in-progress" || item.status === "completed") && <PrescriptionDialog item={item} />}
+      {(item.status === "in-progress" || item.status === "completed") && (
+        <PrescriptionDialog item={item} />
+      )}
+      {item.prescription && <DownloadPrescriptionButton appointmentId={item.id} />}
       {item.status === "in-progress" && (
         <Button
           size="sm"

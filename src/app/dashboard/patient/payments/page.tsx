@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CreditCardIcon, ReceiptTextIcon, WalletIcon } from "lucide-react";
+import { DownloadReceiptButton } from "@/components/appointments/download-buttons";
 import { TransactionStatusBadge } from "@/components/appointments/status-badges";
 import { PageHeader } from "@/components/dashboard/page-header";
 import { Pager } from "@/components/dashboard/pager";
@@ -54,6 +55,7 @@ export default async function PatientPaymentsPage({ searchParams }: PageProps<"/
               <div className="flex flex-wrap items-center gap-3">
                 <TransactionStatusBadge status={payment.status} />
                 <p className="text-lg font-extrabold">{formatTaka(payment.amount)}</p>
+                {payment.appointment && <DownloadReceiptButton appointment={payment.appointment} payment={payment} />}
               </div>
             </li>
           ))}
