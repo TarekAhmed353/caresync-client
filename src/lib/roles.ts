@@ -2,6 +2,7 @@ import {
   CalendarClockIcon,
   CalendarDaysIcon,
   ClipboardListIcon,
+  LayersIcon,
   LayoutDashboardIcon,
   type LucideIcon,
   ReceiptTextIcon,
@@ -78,6 +79,11 @@ export const dashboardNav: Record<Role, NavItem[]> = {
       icon: StethoscopeIcon,
     },
     { href: "/dashboard/admin/users", label: "Users and roles", icon: UsersIcon },
+    {
+      href: "/dashboard/admin/departments",
+      label: "Departments",
+      icon: LayersIcon,
+    },
     {
       href: "/dashboard/admin/bookings",
       label: "All bookings",
