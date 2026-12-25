@@ -1,11 +1,14 @@
 "use client";
 
+import { Nunito } from "next/font/google";
 import Link from "next/link";
 import "./globals.css";
 
+const nunito = Nunito({ variable: "--font-nunito", subsets: ["latin"], weight: ["400", "700", "800"] });
+
 export default function GlobalError({ retry }: { error: unknown; retry: () => void }) {
   return (
-    <html lang="en">
+    <html lang="en" className={nunito.variable}>
       <body className="flex min-h-screen items-center justify-center bg-background p-6 font-sans text-foreground">
         <title>Something went wrong | CareSync</title>
         <div className="w-full max-w-md space-y-5 rounded-2xl border border-border bg-card p-8 text-center shadow-sm">

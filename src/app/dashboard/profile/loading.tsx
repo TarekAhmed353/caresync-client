@@ -1,1 +1,5 @@
-export { default } from "@/app/dashboard/patient/loading";
+import { DashboardSkeleton } from "@/components/dashboard/dashboard-skeleton";
+
+export default function Loading() {
+  return <DashboardSkeleton />;
+}
