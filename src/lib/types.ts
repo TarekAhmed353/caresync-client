@@ -117,3 +117,42 @@ export type Appointment = {
   cancelReason?: string | null;
   hasCheckout?: boolean;
 };
+
+export type PatientAppointment = Appointment & {
+  review: { rating: number; comment: string } | null;
+  hasPrescription: boolean;
+};
+
+export type Medicine = { name: string; dosage: string; duration: string; instructions: string };
+
+export type Prescription = {
+  id: string;
+  diagnosis: string;
+  medicines: Medicine[];
+  advice: string;
+  notes: string;
+  followUp: string;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type QueueItem = Appointment & {
+  patientImage: string | null;
+  patientPhone: string | null;
+  medicalHistory: string | null;
+  prescription: Prescription | null;
+};
+
+export type TransactionStatus = "paid" | "refunded" | "refund-needed";
+
+export type Payment = {
+  id: string;
+  paymentIntentId: string | null;
+  amount: number;
+  currency: string;
+  status: TransactionStatus;
+  paidAt: string;
+  appointment: Appointment | null;
+};
+
+export type MonthlyPoint = { month: string; label: string; appointments: number; revenue: number };
