@@ -67,3 +67,53 @@ export type Slot = {
     patientName: string;
   } | null;
 };
+
+export type AvailableSlot = {
+  id: string;
+  start: string;
+  end: string;
+  fee: number;
+  mode: ConsultationMode;
+};
+
+export type Review = {
+  id: string;
+  patientName: string;
+  patientImage?: string | null;
+  rating: number;
+  comment: string;
+  createdAt: string;
+};
+
+export type AppointmentStatus = "pending" | "confirmed" | "in-progress" | "completed" | "cancelled";
+
+export type Appointment = {
+  id: string;
+  slotId: string;
+  doctorId: string;
+  patientId: string;
+  doctorName: string;
+  doctorPhoto?: string | null;
+  department: string;
+  departmentName: string;
+  clinic: string;
+  city: string;
+  registrationNumber: string;
+  patientName: string;
+  patientEmail: string;
+  slotStart: string;
+  slotEnd: string;
+  mode: ConsultationMode;
+  fee: number;
+  symptoms: string;
+  status: AppointmentStatus;
+  paymentStatus: "unpaid" | "paid";
+  holdExpiresAt: string | null;
+  attended: boolean | null;
+  createdAt: string;
+  confirmedAt?: string | null;
+  completedAt?: string | null;
+  cancelledAt?: string | null;
+  cancelReason?: string | null;
+  hasCheckout?: boolean;
+};
