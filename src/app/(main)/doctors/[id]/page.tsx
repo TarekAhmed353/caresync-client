@@ -111,7 +111,7 @@ export default async function DoctorDetailsPage({ params }: { params: Params }) 
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-7xl gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[1fr_24rem] lg:px-8 lg:py-10">
+      <section className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-8 px-4 py-8 sm:px-6 lg:grid-cols-[1fr_24rem] lg:px-8 lg:py-10">
         <div className="min-w-0 space-y-8">
           <div className="grid gap-3 sm:grid-cols-2">
             {facts.map((fact) => (
@@ -174,7 +174,7 @@ export default async function DoctorDetailsPage({ params }: { params: Params }) 
           </div>
         </div>
 
-        <aside className="lg:row-start-1 lg:col-start-2">
+        <aside className="min-w-0 lg:row-start-1 lg:col-start-2">
           <div className="rounded-2xl border border-border bg-card p-5 shadow-sm lg:sticky lg:top-24">
             <h2 className="mb-4 text-xl">Book an appointment</h2>
             <BookingPanel doctor={doctor} slots={slots} viewer={viewer} />

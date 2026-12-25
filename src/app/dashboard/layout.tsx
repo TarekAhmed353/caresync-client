@@ -19,7 +19,7 @@ export default async function DashboardLayout({
     <TooltipProvider>
       <SidebarProvider>
         <DashboardSidebar role={user.role} />
-        <SidebarInset>
+        <SidebarInset className="min-w-0">
           <DashboardHeader role={user.role} user={navUser} />
           <div className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 md:px-8 md:py-10">
             {children}
