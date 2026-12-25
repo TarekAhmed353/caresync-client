@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CalendarDaysIcon, ClockIcon, MapPinIcon, MonitorIcon } from "lucide-react";
+import { CalendarDaysIcon, ClockIcon, MapPinIcon, MonitorIcon, StarIcon } from "lucide-react";
 import { CancelAppointmentButton } from "@/components/appointments/cancel-appointment-button";
+import { ReviewDialog } from "@/components/appointments/review-dialog";
 import { AppointmentStatusBadge, PaymentStatusBadge } from "@/components/appointments/status-badges";
 import { FilterTabs } from "@/components/dashboard/filter-tabs";
 import { PageHeader } from "@/components/dashboard/page-header";
@@ -81,6 +82,13 @@ function AppointmentCard({ appointment }: { appointment: PatientAppointment }) {
               <CancelAppointmentButton appointment={appointment} />
               <PayNowButton appointmentId={appointment.id} size="sm" />
             </>
+          )}
+          {appointment.status === "completed" && !appointment.review && <ReviewDialog appointment={appointment} />}
+          {appointment.review && (
+            <span className="inline-flex items-center gap-1.5 text-sm font-bold">
+              <StarIcon className="size-4 fill-sunshine text-sunshine" aria-hidden />
+              You rated {appointment.review.rating} of 5
+            </span>
           )}
           {appointment.status === "cancelled" && (
             <Button asChild variant="outline" size="sm">
