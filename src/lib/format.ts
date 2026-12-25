@@ -30,3 +30,17 @@ export function formatDhakaDateTime(value: string | Date) {
 export function doctorName(name: string) {
   return /^dr\.?\s/i.test(name) ? name : `Dr. ${name}`;
 }
+
+const DHAKA_OFFSET_MS = 6 * 60 * 60 * 1000;
+
+export function toDhakaDateInput(value: string | Date) {
+  return new Date(new Date(value).getTime() + DHAKA_OFFSET_MS).toISOString().slice(0, 10);
+}
+
+export function toDhakaTimeInput(value: string | Date) {
+  return new Date(new Date(value).getTime() + DHAKA_OFFSET_MS).toISOString().slice(11, 16);
+}
+
+export function dhakaToday() {
+  return toDhakaDateInput(new Date());
+}

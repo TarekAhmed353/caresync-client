@@ -47,3 +47,23 @@ export type Paginated<T> = {
   total: number;
   totalPages: number;
 };
+
+export type SlotState = "open" | "held" | "booked" | "completed" | "expired";
+
+export type Slot = {
+  id: string;
+  doctorId: string;
+  start: string;
+  end: string;
+  fee: number;
+  mode: ConsultationMode;
+  clinic: string;
+  city: string;
+  state: SlotState;
+  appointment: {
+    id: string;
+    status: string;
+    paymentStatus: string;
+    patientName: string;
+  } | null;
+};
