@@ -35,7 +35,7 @@ function AppointmentCard({ appointment }: { appointment: PatientAppointment }) {
   const payable = appointment.status === "pending" && appointment.paymentStatus === "unpaid";
 
   return (
-    <li className="flex h-full flex-col gap-4 rounded-2xl border border-border bg-card p-5 shadow-sm">
+    <li className="flex h-full min-w-0 flex-col gap-4 rounded-2xl border border-border bg-card p-5 shadow-sm">
       <div className="flex items-start gap-4">
         <DoctorPhoto name={appointment.doctorName} photo={appointment.doctorPhoto ?? null} className="size-14 text-base" />
         <div className="min-w-0 flex-1">
@@ -144,7 +144,7 @@ export default async function PatientAppointmentsPage({ searchParams }: PageProp
           }
         />
       ) : (
-        <ul className="grid gap-4 xl:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-4 xl:grid-cols-2">
           {data.items.map((appointment) => (
             <AppointmentCard key={appointment.id} appointment={appointment} />
           ))}
