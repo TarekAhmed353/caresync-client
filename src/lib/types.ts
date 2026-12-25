@@ -156,3 +156,45 @@ export type Payment = {
 };
 
 export type MonthlyPoint = { month: string; label: string; appointments: number; revenue: number };
+
+export type SiteStats = {
+  consultations: number;
+  specialists: number;
+  clinics: number;
+  reviews: number;
+  averageRating: number;
+  satisfaction: number;
+};
+
+export type Clinic = {
+  name: string;
+  city: string;
+  doctorCount: number;
+  departments: string[];
+  startingFee: number;
+};
+
+export type Testimonial = Review & { doctorName: string; departmentName: string };
+
+export type Profile = {
+  id: string;
+  name: string;
+  email: string;
+  image: string | null;
+  phone: string;
+  bio: string;
+  role: string;
+  medicalHistory?: string;
+  createdAt: string;
+};
+
+export type Ticket = {
+  id: string;
+  ticketNumber: string;
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+  status: "open" | "resolved";
+  createdAt: string;
+};

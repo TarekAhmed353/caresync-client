@@ -56,7 +56,7 @@ export function DoctorCard({ doctor }: { doctor: Doctor }) {
         )}
       </div>
 
-      <dl className="mt-4 space-y-1.5 text-sm">
+      <dl className="my-4 space-y-1.5 text-sm">
         <div className="flex items-start gap-2">
           <MapPinIcon className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden />
           <dt className="sr-only">Clinic</dt>

@@ -15,7 +15,7 @@ import { publicApiFetch } from "@/lib/public-api";
 import type { Department, Doctor, Paginated } from "@/lib/types";
 
 export const metadata: Metadata = {
-  title: "Find Specialists | CareSync",
+  title: "Find Specialists",
   description: "Search approved specialists across Bangladesh by department, city and fee.",
 };
 

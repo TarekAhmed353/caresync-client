@@ -11,7 +11,7 @@ import { doctorName, formatDhakaDate, formatDhakaTime, formatTaka } from "@/lib/
 import { serverApiFetch } from "@/lib/server-api";
 import type { Appointment } from "@/lib/types";
 
-export const metadata: Metadata = { title: "Payment result | CareSync" };
+export const metadata: Metadata = { title: "Payment result" };
 
 type PaymentResult = {
   state: "paid" | "open" | "expired" | "unpaid" | "refunded";

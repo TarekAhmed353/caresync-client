@@ -48,11 +48,11 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   try {
     const { doctor } = await publicApiFetch<DoctorDetails>(`/api/doctors/${encodeURIComponent(id)}`);
     return {
-      title: `${doctorName(doctor.name)}, ${doctor.departmentName} | CareSync`,
+      title: `${doctorName(doctor.name)}, ${doctor.departmentName}`,
       description: `${doctor.departmentName} specialist at ${doctor.clinic}, ${doctor.city}. Book online on CareSync.`,
     };
   } catch {
-    return { title: "Doctor | CareSync" };
+    return { title: "Doctor" };
   }
 }
 

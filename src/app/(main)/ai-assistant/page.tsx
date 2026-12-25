@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { getSession } from "@/lib/session";
 
 export const metadata: Metadata = {
-  title: "AI Health Assistant | CareSync",
+  title: "AI Health Assistant",
   description: "Describe your symptoms and see which medical department and specialists can help.",
 };
 

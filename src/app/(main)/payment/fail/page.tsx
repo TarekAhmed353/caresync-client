@@ -4,7 +4,7 @@ import { CircleXIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ResultCard } from "@/components/payment/result-card";
 
-export const metadata: Metadata = { title: "Payment not completed | CareSync" };
+export const metadata: Metadata = { title: "Payment not completed" };
 
 const messages: Record<string, { title: string; description: string }> = {
   expired: {

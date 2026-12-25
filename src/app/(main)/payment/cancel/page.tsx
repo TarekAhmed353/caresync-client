@@ -10,7 +10,7 @@ import { doctorName, formatDhakaDateTime, formatDhakaTime, formatTaka } from "@/
 import { serverApiFetch } from "@/lib/server-api";
 import type { Appointment } from "@/lib/types";
 
-export const metadata: Metadata = { title: "Payment cancelled | CareSync" };
+export const metadata: Metadata = { title: "Payment cancelled" };
 
 function isHeld(appointment: Appointment) {
   return (
