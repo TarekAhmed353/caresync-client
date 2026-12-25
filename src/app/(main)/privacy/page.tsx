@@ -12,6 +12,7 @@ const sections = [
     body: [
       "When you create an account we store your name, email address, account type (patient or doctor) and, if you add one, your profile photo, phone number and a short bio.",
       "When you book an appointment we store the doctor, the time slot, the consultation mode and the symptoms you describe. Patients can also add medical history to their profile.",
+      "If you send a message from the contact page we store your name, email address and message so our support team can help you.",
       "Doctors add professional details such as department, qualifications, BMDC registration number, clinic and a license image for verification.",
     ],
   },
