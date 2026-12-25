@@ -1,4 +1,5 @@
 import { unstable_rethrow } from "next/navigation";
+import { SavedDoctorsProvider } from "@/components/doctors/saved-doctors-provider";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { UserMenu } from "@/components/layout/user-menu";
@@ -28,7 +29,9 @@ export default async function MainLayout({ children }: LayoutProps<"/">) {
   return (
     <>
       <Navbar userMenu={user ? <UserMenu user={user} /> : undefined} />
-      <main className="flex flex-1 flex-col">{children}</main>
+      <main className="flex flex-1 flex-col">
+        <SavedDoctorsProvider role={user?.role ?? null}>{children}</SavedDoctorsProvider>
+      </main>
       <Footer />
     </>
   );

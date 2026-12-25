@@ -2,6 +2,7 @@ import Link from "next/link";
 import { BriefcaseMedicalIcon, MapPinIcon, StarIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { VerifiedBadge } from "@/components/doctors/doctor-badges";
+import { SaveDoctorButton } from "@/components/doctors/save-doctor-button";
 import { DoctorPhoto } from "@/components/doctors/doctor-photo";
 import { doctorName, formatTaka } from "@/lib/format";
 import type { Doctor } from "@/lib/types";
@@ -22,7 +23,7 @@ export function RatingLabel({ rating, count }: { rating: number; count: number }
   );
 }
 
-export function DoctorCard({ doctor }: { doctor: Doctor }) {
+export function DoctorCard({ doctor, refreshOnUnsave }: { doctor: Doctor; refreshOnUnsave?: boolean }) {
   const extra = doctor.conditions.length - 3;
 
   return (
@@ -76,9 +77,12 @@ export function DoctorCard({ doctor }: { doctor: Doctor }) {
           <p className="text-xs text-muted-foreground">Consultation fee</p>
           <p className="text-xl font-extrabold">{formatTaka(doctor.baseFee)}</p>
         </div>
-        <Button asChild className="h-10 font-bold">
-          <Link href={`/doctors/${doctor.id}`}>View and book</Link>
-        </Button>
+        <div className="flex gap-2">
+          <SaveDoctorButton doctorId={doctor.id} name={doctorName(doctor.name)} refreshOnChange={refreshOnUnsave} />
+          <Button asChild className="h-10 font-bold">
+            <Link href={`/doctors/${doctor.id}`}>View and book</Link>
+          </Button>
+        </div>
       </div>
     </article>
   );

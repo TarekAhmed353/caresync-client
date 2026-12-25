@@ -13,6 +13,7 @@ import {
 import { BookingPanel } from "@/components/booking/booking-panel";
 import { RatingLabel } from "@/components/doctors/doctor-card";
 import { VerifiedBadge } from "@/components/doctors/doctor-badges";
+import { SaveDoctorButton } from "@/components/doctors/save-doctor-button";
 import { DoctorPhoto } from "@/components/doctors/doctor-photo";
 import { ApiError } from "@/lib/api-error";
 import { doctorName, formatDhakaDate, formatTaka } from "@/lib/format";
@@ -101,6 +102,9 @@ export default async function DoctorDetailsPage({ params }: { params: Params }) 
                 {doctor.isVerified && <VerifiedBadge />}
                 <RatingLabel rating={doctor.averageRating} count={doctor.reviewCount} />
                 <span className="text-sm text-muted-foreground">Fee from {formatTaka(doctor.baseFee)}</span>
+              </div>
+              <div className="pt-1">
+                <SaveDoctorButton doctorId={doctor.id} name={doctorName(doctor.name)} withLabel />
               </div>
             </div>
           </div>

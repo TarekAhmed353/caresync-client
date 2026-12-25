@@ -2,6 +2,7 @@ import {
   CalendarClockIcon,
   CalendarDaysIcon,
   ClipboardListIcon,
+  HeartIcon,
   LayersIcon,
   LayoutDashboardIcon,
   type LucideIcon,
@@ -50,6 +51,7 @@ export const dashboardNav: Record<Role, NavItem[]> = {
       label: "Payment history",
       icon: ReceiptTextIcon,
     },
+    { href: "/dashboard/patient/saved", label: "Saved doctors", icon: HeartIcon },
     profileItem,
   ],
   operator: [
