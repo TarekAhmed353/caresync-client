@@ -150,8 +150,14 @@ export function Footer() {
           <p className="text-sm text-muted-foreground">
             &copy; {year} CareSync Health Ltd. All rights reserved.
           </p>
-          <p className="text-sm text-muted-foreground">
-            Made in Dhaka for patients across Bangladesh.
+          <p className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
+            <Link href="/privacy" className={linkClass}>
+              Privacy policy
+            </Link>
+            <Link href="/terms" className={linkClass}>
+              Terms of service
+            </Link>
+            <span>Made in Dhaka for patients across Bangladesh.</span>
           </p>
         </div>
       </div>
